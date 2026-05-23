@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vital Snack | Snacks saludables personalizados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2ecc71;
+      --green-dark: #1f9d55;
+      --mint: #dffbea;
+      --yellow: #ffd166;
+      --orange: #ff9f1c;
+      --dark: #17202a;
+      --text: #4b5563;
+      --white: #ffffff;
+      --soft: #f7fff9;
+      --shadow: 0 20px 50px rgba(23, 32, 42, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f7fff9 0%, #ffffff 45%, #fff8e8 100%);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      width: min(1180px, 92%);
+      margin: 24px auto 0;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(46, 204, 113, 0.18);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(31, 157, 85, 0.08);
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--yellow));
+      box-shadow: 0 10px 24px rgba(46, 204, 113, 0.3);
+      font-size: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: 0 14px 25px rgba(46, 204, 113, 0.28);
+      transition: 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: var(--green-dark);
+    }
+
+    .btn.secondary {
+      background: var(--white);
+      color: var(--dark);
+      border: 1px solid rgba(23, 32, 42, 0.1);
+      box-shadow: none;
+    }
+
+    .hero {
+      width: min(1180px, 92%);
+      margin: 78px auto 40px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--green-dark);
+      position: relative;
+    }
+
+    .hero p {
+      color: var(--text);
+      font-size: 1.08rem;
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 650px;
+    }
+
+    .stat-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(46, 204, 113, 0.13);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .stat-card small {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    .plate {
+      width: min(430px, 88vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #f4fff7 45%, #e2f8e8 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .snack {
+      position: absolute;
+      border-radius: 28px;
+      padding: 16px 18px;
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 15px 35px rgba(23, 32, 42, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.14);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .snack.one { top: 18%; left: -5%; }
+    .snack.two { right: -7%; top: 38%; }
+    .snack.three { bottom: 14%; left: 8%; }
+
+    .bowl {
+      position: absolute;
+      width: 250px;
+      height: 170px;
+      border-radius: 0 0 130px 130px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 22px 40px rgba(31, 157, 85, 0.28);
+    }
+
+    .bowl::before {
+      content: "";
+      position: absolute;
+      width: 276px;
+      height: 52px;
+      border-radius: 50%;
+      background: #fff7df;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 12px solid #ffffff;
+    }
+
+    .fruit {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .f1 { width: 48px; height: 48px; background: #ff6b6b; top: 155px; left: 135px; }
+    .f2 { width: 42px; height: 42px; background: #ffd166; top: 135px; right: 135px; }
+    .f3 { width: 36px; height: 36px; background: #8bd450; top: 175px; right: 182px; }
+    .f4 { width: 32px; height: 32px; background: #ff9f1c; top: 200px; left: 190px; }
+
+    section {
+      width: min(1180px, 92%);
+      margin: 90px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 44px;
+    }
+
+    .section-title .tag {
+      margin-bottom: 14px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -1.8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 30px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(46, 204, 113, 0.14);
+      box-shadow: 0 16px 35px rgba(23, 32, 42, 0.06);
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: var(--mint);
+      color: var(--green-dark);
+      font-size: 1.8rem;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 0.96rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product {
+      border-radius: 28px;
+      background: #ffffff;
+      padding: 18px;
+      border: 1px solid rgba(23, 32, 42, 0.08);
+      box-shadow: 0 16px 35px rgba(23, 32, 42, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--mint);
+      top: -70px;
+      right: -70px;
+    }
+
+    .product-img {
+      height: 150px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f0fff4, #fff5d9);
+      font-size: 4rem;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .product h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .product p {
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fff4cc;
+      color: #9a6700;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .custom {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 34px;
+      align-items: center;
+      padding: 44px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, var(--dark), #244232);
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .custom::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: rgba(46, 204, 113, 0.18);
+      right: -120px;
+      top: -120px;
+    }
+
+    .custom h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -1.3px;
+      margin-bottom: 16px;
+    }
+
+    .custom p {
+      color: rgba(255,255,255,0.78);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .number {
+      min-width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 64px 26px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, #eafff0, #fff7dd);
+      border: 1px solid rgba(46, 204, 113, 0.16);
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    footer {
+      width: min(1180px, 92%);
+      margin: 30px auto 40px;
+      padding: 24px;
+      text-align: center;
+      color: var(--text);
+      border-top: 1px solid rgba(23, 32, 42, 0.08);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    @media (max-width: 940px) {
+      .hero,
+      .custom {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .cards,
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .navbar {
+        margin-top: 14px;
+        border-radius: 18px;
+      }
+
+      .hero {
+        margin-top: 46px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.7px;
+      }
+
+      .stats,
+      .cards,
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .custom {
+        padding: 30px 20px;
+      }
+
+      .snack {
+        font-size: 0.78rem;
+        padding: 12px 13px;
+      }
+
+      .plate {
+        width: 320px;
+      }
+
+      .bowl {
+        width: 205px;
+        height: 145px;
+      }
+
+      .bowl::before {
+        width: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">🥗</span>
+      <span>Vital Snack</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#beneficios">Beneficios</a>
+      <a href="#menu">Menú</a>
+      <a href="#personaliza">Personaliza</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <a class="btn" href="#contacto">Ordenar ahora</a>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div class="hero-content">
+      <span class="tag">✨ Snacks saludables a tu manera</span>
+      <h1>Come rico, sano y <span>sin complicarte.</span></h1>
+      <p>
+        Vital Snack es una propuesta enfocada en ofrecer snacks, bebidas y postres saludables,
+        personalizados según las necesidades de cada cliente. Ideal para estudiantes,
+        trabajadores y personas con poco tiempo que quieren cuidar su alimentación.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#menu" class="btn">Ver opciones</a>
+        <a href="#personaliza" class="btn secondary">Crear mi snack</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <strong>100%</strong>
+          <small>Personalizable</small>
+        </div>
+        <div class="stat-card">
+          <strong>Fresh</strong>
+          <small>Ingredientes frescos</small>
+        </div>
+        <div class="stat-card">
+          <strong>Fit</strong>
+          <small>Opciones saludables</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Ilustración de snack saludable">
+      <div class="plate">
+        <div class="snack one">🍓 Frutas</div>
+        <div class="snack two">🥤 Bebidas</div>
+        <div class="snack three">🥜 Toppings</div>
+        <div class="fruit f1"></div>
+        <div class="fruit f2"></div>
+        <div class="fruit f3"></div>
+        <div class="fruit f4"></div>
+        <div class="bowl"></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="beneficios">
+    <div class="section-title">
+      <span class="tag">¿Por qué elegirnos?</span>
+      <h2>Una solución práctica para comer mejor</h2>
+      <p>
+        El problema no siempre es no querer comer sano. Muchas veces es la falta de tiempo,
+        acceso o precios cómodos. Por eso Vital Snack busca hacerlo más fácil.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="icon">⚡</div>
+        <h3>Rápido y práctico</h3>
+        <p>Opciones listas para personas que estudian, trabajan o viven con horarios ajustados.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">🧩</div>
+        <h3>Adaptado a ti</h3>
+        <p>El cliente puede elegir ingredientes según su estilo de vida: fitness, bajo en azúcar o más natural.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">💚</div>
+        <h3>Más saludable</h3>
+        <p>Buscamos reducir el consumo de comida chatarra ofreciendo alternativas ricas y nutritivas.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-title">
+      <span class="tag">Nuestro menú</span>
+      <h2>Opciones con buen sabor y buena vibra</h2>
+      <p>Estas son ideas de productos que Vital Snack puede ofrecer dentro de su propuesta saludable.</p>
+    </div>
+
+    <div class="menu-grid">
+      <article class="product">
+        <div class="product-img">🥣</div>
+        <h3>Bowl energético</h3>
+        <p>Base de yogurt, frutas frescas, granola y toppings personalizados.</p>
+        <div class="price"><span>Desde Q25</span><span class="pill">Top</span></div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">🥤</div>
+        <h3>Smoothie natural</h3>
+        <p>Bebida con frutas, leche o agua, ideal para cargar energía durante el día.</p>
+        <div class="price"><span>Desde Q18</span><span class="pill">Fresh</span></div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">🍪</div>
+        <h3>Snack sin azúcar</h3>
+        <p>Alternativa dulce con ingredientes más saludables y porciones controladas.</p>
+        <div class="price"><span>Desde Q12</span><span class="pill">Light</span></div>
+      </article>
+
+      <article class="product">
+        <div class="product-img">🥗</div>
+        <h3>Mix personalizado</h3>
+        <p>Combinación de frutas, semillas, frutos secos y extras según el gusto del cliente.</p>
+        <div class="price"><span>Desde Q20</span><span class="pill">Custom</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="personaliza" class="custom">
+    <div>
+      <span class="tag">Personalización</span>
+      <h2>El snack se adapta al cliente, no al revés.</h2>
+      <p>
+        La idea principal de Vital Snack es que cada persona pueda elegir una opción que realmente vaya
+        con sus gustos, necesidades y estilo de vida. Así comer saludable deja de sentirse aburrido.
+      </p>
+      <a href="#contacto" class="btn">Quiero personalizar</a>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <span class="number">1</span>
+        <div>
+          <strong>Elige tu base</strong>
+          <p>Yogurt, frutas, avena, bebida natural o snack seco.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="number">2</span>
+        <div>
+          <strong>Agrega tus extras</strong>
+          <p>Granola, semillas, frutos secos, miel o ingredientes bajos en azúcar.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="number">3</span>
+        <div>
+          <strong>Recibe tu opción ideal</strong>
+          <p>Una alternativa saludable, rica y pensada para tu día a día.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="cta">
+    <h2>Haz tu día más saludable con Vital Snack</h2>
+    <p>
+      Una propuesta creada para facilitar el acceso a comida práctica, nutritiva y personalizable,
+      especialmente en zonas urbanas donde el tiempo es limitado.
+    </p>
+    <a class="btn" href="mailto:vitalsnack@gmail.com">Contactar proyecto</a>
+  </section>
+
+  <footer>
+    <p>© 2026 Vital Snack. Proyecto de emprendimiento desarrollado con enfoque saludable.</p>
+  </footer>
+</body>
+</html>
